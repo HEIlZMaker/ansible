@@ -1,0 +1,10 @@
+- name: Ping-Hosts
+  hosts: myhosts
+  remote_user: ansible
+  tasks:
+    - name: ping hosts
+      ansible.builtin.ping:
+
+    - name: Print message
+      ansible.builtins.debug:
+        msg: Hellow Word

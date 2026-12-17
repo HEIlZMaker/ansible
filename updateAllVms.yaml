@@ -1,0 +1,11 @@
+- name: Update vms
+  hosts: vms
+  remote_user: ansible
+
+  tasks:
+    - name: update vm ._.
+      become: true
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+
