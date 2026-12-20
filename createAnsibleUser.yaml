@@ -1,24 +1,28 @@
 - name: create ansible user
   remote_user: heilz
-
-  vars:
-    key_src_nopass: /home/heilz/.ssh/Ansible-ssh-key-20261209.pub
-    key_src_pass: /home/heilz/.ssh/Ansible-ssh-key-20261209-pass.pub
-    key_dest_nopass: /home/ansible/.ssh/Ansible-ssh-key-20261209.pub
-    key_dest_pass: /home/heilz/.ssh/Ansible-ssh-key-20261209-pass.pub
-
+  hosts: allVMs
+  become: true
+     
   tasks:
     - name: create use
-      become: true
       ansible.builtin.user:
         name: ansible
         groups: wheel
-        password: "{{ lookup('file', 'password') }}"
-  tasks:
-    - name: Create dir
+        append: true
+        password: "{{ lookup('file', 'password') | trim }}"
+    
+    - name: create directory
       ansible.builtin.file:
-        path: /home/ansible/.ssh
         state: directory
+        dest: /home/ansible/.ssh/
+        owner: ansible
+        group: ansible
         mode: 0700
-  tasks:
-    - name: shove sshkey in
+    - name: shove files in
+      ansible.builtin.copy:
+        src: /home/heilz/ansible/authorized_keys
+        dest: /home/ansible/.ssh/authorized_keys
+        owner: ansible
+        group: ansible
+        mode: 0600
+
