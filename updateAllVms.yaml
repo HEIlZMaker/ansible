@@ -1,6 +1,5 @@
 - name: Update vms
-  hosts: vms
-  remote_user: ansible
+  hosts: allVMs
 
   tasks:
     - name: update vm ._.
