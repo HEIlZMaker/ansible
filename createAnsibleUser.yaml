@@ -1,16 +1,17 @@
 - name: create ansible user
   remote_user: heilz
-  hosts: allVMs
+  hosts: all
   become: true
-     
+
+  vars_files:
+    - ["vars/{{ ansible_facts['os_family'] }}_vars.yaml"] 
   tasks:
     - name: create use
       ansible.builtin.user:
         name: ansible
-        groups: wheel
+        groups: "{{ sudo_group }}"
         append: true
         password: "{{ lookup('file', 'password') | trim }}"
-    
     - name: create directory
       ansible.builtin.file:
         state: directory

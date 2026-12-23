@@ -1,0 +1,9 @@
+- name: Update servers
+  hosts: all
+
+  tasks:
+    - name: updating servers._.
+      become: true
+      ansible.builtin.package:
+        name: "*"
+        state: latest
