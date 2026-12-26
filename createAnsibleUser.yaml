@@ -4,7 +4,7 @@
   become: true
 
   vars_files:
-    - ["vars/{{ ansible_facts['os_family'] }}_vars.yaml"] 
+    - ["vars/{{ ansible_facts.os_family }}_vars.yaml"] 
   tasks:
     - name: create use
       ansible.builtin.user:
